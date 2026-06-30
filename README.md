@@ -13,6 +13,10 @@ A web-based **OSC control surface + chapter tagger + noise-gate remote** for
 tablet next to the mic and drive transport, drop named chapter markers, and engage noise
 cancelling with one tap — or with the pads and pots of a Nektar Impact LX25+.
 
+> **Using Audacity instead of Ardour?** There's a native port in [`audacity/`](audacity/) —
+> a Nyquist noise-gate plugin, label-track chapters, and a `mod-script-pipe` control
+> script that exports the same Podcasting 2.0 chapters JSON.
+
 ## Screenshots / demo
 
 <!-- Drop a still in docs/screenshot.png and a screen capture in docs/demo.gif.
