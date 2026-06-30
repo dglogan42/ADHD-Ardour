@@ -7,6 +7,8 @@ mechanisms.
 | Job | Ardour build | Audacity build |
 | --- | --- | --- |
 | Noise cancelling | a-Gate via OSC | **`adhd-vibes-noise-gate.ny`** (Nyquist effect) |
+| Voice masking | a-Comp/OSC chain | **`adhd-vibes-voice-mask.ny`** (Nyquist effect) |
+| Sensory overload bed | — | **`adhd-vibes-overwhelm.ny`** (Nyquist generator) |
 | Chapters | OSC markers + JSON | **label track** + JSON (`control.py`) |
 | Control surface | OSC + Web MIDI | **mod-script-pipe** (`control.py`) |
 
@@ -35,6 +37,17 @@ amount** control is a wet/dry blend — 0% is the real, unflattened voice (breat
 all), 100% is fully masked. Automate that one control to perform the mask slipping
 on and off, or A/B masked vs unmasked in a single click. Installs the same way as
 the gate.
+
+### `adhd-vibes-overwhelm.ny` — sensory-overload generator
+
+A `;type generate` plugin (so it appears under the **Generate** menu, not Effect).
+Lay it under narration to *let listeners feel* the sensory load. One **Intensity**
+knob ramps five layers — HVAC/room drone, fluorescent hum, overlapping-voice babble,
+a tinnitus-ish ring, and notification pings that get more frequent as it climbs —
+from a faint background up to a wall of noise. Set Duration, generate, done.
+
+> Pair move: automate the **Voice Mask** wet/dry and the **Overwhelm** intensity off
+> the same shape, so the effort to mask and the load underneath it rise together.
 
 ## 2. Control surface (`control.py`)
 
