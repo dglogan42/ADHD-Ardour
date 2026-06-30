@@ -1,0 +1,25 @@
+{
+  "name": "adhd-vibes-control",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Web-based OSC control surface + chapter tagger for Ardour, built for the ADHD Vibes podcast",
+  "scripts": {
+    "bridge": "node server/bridge.mjs",
+    "ui": "vite",
+    "dev": "concurrently -n bridge,ui -c magenta,cyan \"npm:bridge\" \"npm:ui\"",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "osc": "^2.4.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "vite": "^6.0.7"
+  }
+}
