@@ -3,6 +3,7 @@ import { useOsc } from "./useOsc.js";
 import { useMidi } from "./midi.js";
 import { bus } from "./bus.js";
 import NoiseGate from "./NoiseGate.jsx";
+import Performance from "./Performance.jsx";
 import MidiSetup from "./MidiSetup.jsx";
 
 // Ardour OSC verbs we use. See: https://manual.ardour.org/using-control-surfaces/controlling-ardour-with-osc/
@@ -141,6 +142,8 @@ export default function App() {
       </section>
 
       <NoiseGate send={send} />
+
+      <Performance send={send} />
 
       <section className="chapters">
         <h2>Tag a chapter</h2>

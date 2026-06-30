@@ -46,8 +46,14 @@ knob ramps five layers — HVAC/room drone, fluorescent hum, overlapping-voice b
 a tinnitus-ish ring, and notification pings that get more frequent as it climbs —
 from a faint background up to a wall of noise. Set Duration, generate, done.
 
+There's also **`adhd-vibes-overwhelm-stereo.ny`** — same layers spread across the
+field (decorrelated babble, pings that wander L↔R, a true Mid/Side **Stereo width**
+control) for a more enveloping, disorienting bed. Generate onto a *stereo* track.
+
 > Pair move: automate the **Voice Mask** wet/dry and the **Overwhelm** intensity off
 > the same shape, so the effort to mask and the load underneath it rise together.
+> Live, the LX25+ rides this with two pots — see the Ardour control surface's
+> Performance panel.
 
 ## 2. Control surface (`control.py`)
 

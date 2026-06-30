@@ -20,6 +20,8 @@ export const ACTIONS = [
   { type: "gate-toggle", arg: null, label: "Noise gate: Engage/Bypass" },
   { type: "gate-threshold", arg: null, label: "Noise gate: Threshold (pot)" },
   { type: "gate-range", arg: null, label: "Noise gate: Reduction (pot)" },
+  { type: "mask-wet", arg: null, label: "Voice mask: wet/dry (pot)" },
+  { type: "overwhelm", arg: null, label: "Overwhelm: intensity (pot)" },
   { type: "chapter", arg: "Cold open", label: "Chapter: Cold open" },
   { type: "chapter", arg: "Intro", label: "Chapter: Intro" },
   { type: "chapter", arg: "Main segment", label: "Chapter: Main segment" },
@@ -32,12 +34,17 @@ export const ACTIONS = [
 
 const actionKey = (a) => `${a.type}:${a.arg ?? ""}`;
 
+// Action types that carry a continuous 0..1 value (pots/faders) rather than firing.
+const CONTINUOUS = new Set(["gate-threshold", "gate-range", "mask-wet", "overwhelm"]);
+
 // Best-guess defaults for a factory LX25+ preset. The 8 pads commonly send
 // notes 36-43; the pots send CCs. These are a starting point — re-bind via Learn
 // if your preset differs (the app will just work once learned).
 const DEFAULT_BINDINGS = [
   { kind: "cc", num: 22, action: { type: "gate-threshold", arg: null } }, // pot 1
   { kind: "cc", num: 23, action: { type: "gate-range", arg: null } },     // pot 2
+  { kind: "cc", num: 24, action: { type: "mask-wet", arg: null } },       // pot 3
+  { kind: "cc", num: 25, action: { type: "overwhelm", arg: null } },      // pot 4
   { kind: "note", num: 36, action: { type: "chapter", arg: "Cold open" } },
   { kind: "note", num: 37, action: { type: "chapter", arg: "Intro" } },
   { kind: "note", num: 38, action: { type: "chapter", arg: "Main segment" } },
@@ -112,10 +119,10 @@ export function useMidi() {
       for (const b of bindingsRef.current) {
         if (b.kind !== trigger.kind || b.num !== trigger.num) continue;
         const { type, arg } = b.action;
-        if (type === "gate-threshold" || type === "gate-range") {
-          bus.emit(type, trigger.value); // continuous
+        if (CONTINUOUS.has(type)) {
+          bus.emit(type, trigger.value); // pots: pass the 0..1 value through
         } else if (trigger.kind === "note" || trigger.value >= 0.5) {
-          bus.emit(type, arg); // momentary
+          bus.emit(type, arg); // momentary: pads/buttons
         }
       }
     };
