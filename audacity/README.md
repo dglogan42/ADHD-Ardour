@@ -26,6 +26,16 @@ Select a clip, run it, tune Threshold to sit just under your speaking level.
 > Audacity ships a built-in Noise Gate and Noise Reduction too — this one exists so
 > the gating is tuned for the show and tweakable/scriptable as a plain-text plugin.
 
+### `adhd-vibes-voice-mask.ny` — the "masking" effect
+
+The show's thematic centrepiece, as a plugin. It does the *opposite* of help:
+deliberately over-compresses and flattens the voice into a polished, affect-less
+"acceptable" broadcast tone (heavy squash + body cut + air roll-off). The **Mask
+amount** control is a wet/dry blend — 0% is the real, unflattened voice (breath and
+all), 100% is fully masked. Automate that one control to perform the mask slipping
+on and off, or A/B masked vs unmasked in a single click. Installs the same way as
+the gate.
+
 ## 2. Control surface (`control.py`)
 
 The Audacity-side equivalent of the OSC control surface. Drives transport and tags
